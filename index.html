@@ -517,6 +517,36 @@
       line-height: 1.7;
     }
 
+    /* COPA DO MUNDO 2026 */
+    #copa2026 { background: linear-gradient(160deg, #0a0a0a 0%, #0B3D91 55%, #0a0a0a 100%); }
+
+    .copa-wrap { max-width: 1280px; margin: 0 auto; }
+    .copa-header { text-align: center; margin-bottom: 40px; }
+    .copa-artes { display: flex; gap: 16px; }
+
+    .copa-item {
+      flex: var(--r) 1 0;
+      min-width: 0;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 2px solid rgba(245,197,24,0.35);
+      transition: transform 0.3s, border-color 0.3s;
+    }
+
+    .copa-item:hover { transform: translateY(-6px); border-color: var(--amarelo); }
+    .copa-item img { display: block; width: 100%; height: auto; }
+
+    .copa-texto { max-width: 820px; margin: 44px auto 0; text-align: center; }
+    .copa-texto p { color: rgba(255,255,255,0.75); line-height: 1.8; margin-bottom: 18px; }
+    .copa-texto .copa-destaque { color: var(--branco); font-size: 1.2rem; font-weight: 600; line-height: 1.6; }
+
+    @media (max-width: 768px) {
+      .copa-artes { overflow-x: auto; scroll-snap-type: x mandatory; margin: 0 -24px; padding: 0 24px 12px; }
+      .copa-item { flex: 0 0 auto; height: 440px; aspect-ratio: var(--r); scroll-snap-align: center; }
+      .copa-item img { width: 100%; height: 100%; object-fit: cover; }
+      .copa-item:hover { transform: none; }
+    }
+
     /* GALERIA */
     .galeria-grid {
       display: grid;
@@ -1056,6 +1086,39 @@
           <h3>Diversas Cidades</h3>
           <p>Atendo em Itumbiara e diversas outras cidades. Entre em contato para verificar agenda na sua cidade e marcar uma aula.</p>
         </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- COPA DO MUNDO 2026 -->
+  <section id="copa2026">
+    <div class="copa-wrap">
+      <div class="copa-header">
+        <span class="section-tag">🎙️ Narrando e comentando</span>
+        <h2 class="section-title">Copa do Mundo de <span>Beach Tennis 2026</span></h2>
+      </div>
+      <div class="copa-artes">
+        <a class="copa-item" style="--r:0.6029" href="copa2026-1.jpg" target="_blank" rel="noopener">
+          <img src="copa2026-1.jpg" width="838" height="1390" alt="Itália x Holanda, 8 de dezembro. Narração: Lucão. Comentários: Eli" loading="lazy" />
+        </a>
+        <a class="copa-item" style="--r:0.7799" href="copa2026-2.jpg" target="_blank" rel="noopener">
+          <img src="copa2026-2.jpg" width="900" height="1154" alt="Japão x Holanda e Chile x Venezuela, 9 de dezembro. Narração: Lucão. Comentários: Nati Font" loading="lazy" />
+        </a>
+        <a class="copa-item" style="--r:0.6198" href="copa2026-3.jpg" target="_blank" rel="noopener">
+          <img src="copa2026-3.jpg" width="900" height="1452" alt="Aruba x Austrália, 10 de dezembro. Narração: Montezano. Comentários: Lucão" loading="lazy" />
+        </a>
+        <a class="copa-item" style="--r:0.7377" href="copa2026-4.jpg" target="_blank" rel="noopener">
+          <img src="copa2026-4.jpg" width="900" height="1220" alt="Itália x Argentina, 11 de dezembro. Narração: Átalo Júnior. Comentários: Lucão" loading="lazy" />
+        </a>
+        <a class="copa-item" style="--r:0.7177" href="copa2026-5.jpg" target="_blank" rel="noopener">
+          <img src="copa2026-5.jpg" width="900" height="1254" alt="Brasil x França, júnior. Narração: Lucão. Comentários: Nati Font" loading="lazy" />
+        </a>
+      </div>
+      <div class="copa-texto">
+        <p class="copa-destaque">Viver a Copa do Mundo de Beach Tennis 2026 foi, sem dúvida, uma das experiências mais únicas e marcantes da minha trajetória no esporte! 🎙️🎾☀️</p>
+        <p>Fica aqui o meu sentimento de profunda gratidão por ter tido a oportunidade de transmitir, narrar e comentar os jogos das grandes seleções mundiais. Estar à frente do microfone levando a emoção de cada ponto, cada rally e cada vitória para quem ama o Beach Tennis foi algo extremamente prazeroso e enriquecedor.</p>
+        <p>Quero deixar um agradecimento muito especial ao canal Arena Ace Sports pelo convite e pela confiança no meu trabalho. Fazer parte de um projeto desse tamanho, ao lado de uma equipe incrível e com uma estrutura impecável, torna tudo ainda mais gratificante.</p>
+        <p>Obrigado a todos que acompanharam, vibraram e interagiram com a gente durante as transmissões. Seguimos firmes, com ainda mais paixão por esse esporte gigante! 🚀🔥</p>
       </div>
     </div>
   </section>
