@@ -95,7 +95,7 @@
       align-items: center;
       justify-content: center;
       text-align: center;
-      padding: 120px 24px 128px;
+      padding: 120px 24px 80px;
       position: relative;
       background: linear-gradient(160deg, #0a0a0a 0%, #0B3D91 60%, #0a0a0a 100%);
       overflow: hidden;
@@ -247,34 +247,6 @@
     }
 
     .btn-outline:hover { border-color: var(--amarelo); color: var(--amarelo); transform: translateY(-2px); }
-
-    .scroll-down {
-      position: absolute;
-      bottom: 32px;
-      left: 50%;
-      transform: translateX(-50%);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 8px;
-      color: rgba(255,255,255,0.4);
-      font-size: 0.7rem;
-      letter-spacing: 2px;
-      text-transform: uppercase;
-      animation: bounce 2s infinite;
-    }
-
-    .scroll-down::after {
-      content: '';
-      width: 1px;
-      height: 40px;
-      background: rgba(255,255,255,0.3);
-    }
-
-    @keyframes bounce {
-      0%, 100% { transform: translateX(-50%) translateY(0); }
-      50% { transform: translateX(-50%) translateY(6px); }
-    }
 
     /* SECTIONS */
     section { padding: 96px 24px; }
@@ -998,7 +970,6 @@
         <img src="fotos-site.jpg" alt="Cuidado Beach Tennis Vicia" class="hero-side-img" />
       </div>
     </div>
-    <div class="scroll-down">scroll</div>
   </section>
 
   <!-- MINHA HISTÓRIA -->
