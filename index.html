@@ -877,6 +877,21 @@
 
     .wpp-float:hover { transform: scale(1.1); box-shadow: 0 6px 28px rgba(37,211,102,0.6); }
 
+    /* TELAS MÉDIAS (tablet e janela pequena) */
+    @media (min-width: 769px) and (max-width: 1280px) {
+      nav { padding: 16px 24px; gap: 24px; }
+      .nav-links { gap: clamp(12px, 2vw, 32px); align-items: center; }
+      .nav-links a { font-size: clamp(0.7rem, 1.1vw, 0.85rem); letter-spacing: 0.5px; white-space: nowrap; }
+      .nav-cta { padding: 8px 14px; }
+
+      .hero-inner { gap: 3.5vw; }
+      .hero-content { flex: 1 1 0; min-width: 0; }
+      .hero-foto-lucao img { width: 28vw; height: auto; aspect-ratio: 360 / 460; }
+      .hero-side-img { width: 16vw; height: 16vw; }
+      .hero-sobre .stats { gap: 10px; }
+      .hero-sobre .stat { padding: 16px 6px; }
+    }
+
     /* MOBILE */
     @media (max-width: 768px) {
       nav { padding: 14px 20px; }
