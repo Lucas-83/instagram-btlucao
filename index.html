@@ -95,7 +95,7 @@
       align-items: center;
       justify-content: center;
       text-align: center;
-      padding: 120px 24px 80px;
+      padding: 120px 24px 128px;
       position: relative;
       background: linear-gradient(160deg, #0a0a0a 0%, #0B3D91 60%, #0a0a0a 100%);
       overflow: hidden;
@@ -158,8 +158,9 @@
     .hero-content { position: relative; z-index: 1; max-width: 800px; }
 
     .hero-logo {
+      display: block;
       width: 140px;
-      margin-bottom: 24px;
+      margin: 0 auto 24px;
       filter: invert(1) sepia(1) saturate(5) hue-rotate(5deg);
       animation: float 3s ease-in-out infinite;
     }
@@ -400,7 +401,23 @@
     }
 
     /* SOBRE */
-    #sobre { background: var(--cinza); }
+    .hero-sobre {
+      border-top: 1px solid rgba(245,197,24,0.35);
+      padding-top: 28px;
+      scroll-margin-top: 90px;
+    }
+
+    .hero-sobre h2 {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(2.2rem, 5vw, 3rem);
+      line-height: 1;
+      letter-spacing: 2px;
+      margin-bottom: 14px;
+    }
+
+    .hero-sobre h2 span { color: var(--amarelo); }
+    .hero-sobre p { margin-bottom: 0; }
+    .hero-sobre .stats { justify-content: center; }
 
     .sobre-grid {
       display: grid;
@@ -913,31 +930,9 @@
         <div class="hero-tag">Treinador de Beach Tennis</div>
         <h1>BT<span>Lucão</span></h1>
         <p>Treinamento de alto nível, transmissões ao vivo e paixão pelo Beach Tennis. De Itumbiara para todo o Brasil.</p>
-        <div class="hero-btns">
-          <a href="#contato" class="btn-primary">Quero treinar</a>
-          <a href="https://www.youtube.com/@BTlucao" target="_blank" class="btn-outline">▶ Assistir transmissões</a>
-        </div>
-      </div>
-      <div class="hero-img-wrap">
-        <img src="fotos-site.jpg" alt="Cuidado Beach Tennis Vicia" class="hero-side-img" />
-      </div>
-    </div>
-    <div class="scroll-down">scroll</div>
-  </section>
-
-  <!-- SOBRE -->
-  <section id="sobre">
-    <div class="container">
-      <div class="sobre-grid">
-        <div class="sobre-logo-wrap">
-          <img src="logo_lucao.png" alt="BTLucão" />
-        </div>
-        <div class="sobre-text">
-          <span class="section-tag">Quem sou eu</span>
-          <h2 class="section-title">Paixão pelo <span>Beach Tennis</span></h2>
-          <p class="section-sub">
-            Sou Lucão, treinador profissional de Beach Tennis baseado em Itumbiara — GO. Atuo em diversas cidades levando treino de qualidade para todos os níveis, do iniciante ao avançado. Além das quadras, transmito jogos e torneios ao vivo pelo YouTube, conectando a comunidade do Beach Tennis em todo o Brasil.
-          </p>
+        <div id="sobre" class="hero-sobre">
+          <h2>Quem <span>Sou Eu</span></h2>
+          <p>Sou Lucão, treinador profissional de Beach Tennis baseado em Itumbiara — GO. Atuo em diversas cidades levando treino de qualidade para todos os níveis, do iniciante ao avançado. Além das quadras, transmito jogos e torneios ao vivo pelo YouTube, conectando a comunidade do Beach Tennis em todo o Brasil.</p>
           <div class="stats">
             <div class="stat">
               <div class="stat-num">🏖️</div>
@@ -954,7 +949,11 @@
           </div>
         </div>
       </div>
+      <div class="hero-img-wrap">
+        <img src="fotos-site.jpg" alt="Cuidado Beach Tennis Vicia" class="hero-side-img" />
+      </div>
     </div>
+    <div class="scroll-down">scroll</div>
   </section>
 
   <!-- MINHA HISTÓRIA -->
@@ -965,7 +964,7 @@
           <span class="section-tag">Minha Trajetória</span>
           <h2 class="section-title">Minha <span>História</span></h2>
           <p class="historia-p">Tudo começou em <strong>2016</strong>, quando descobri o Beach Tennis como jogador e me apaixonei pela modalidade de imediato. A areia, a raquete e a competição criaram em mim uma chama que nunca mais se apagou.</p>
-          <p class="historia-p">Em <strong>2018</strong>, dei um passo que mudou minha vida: me tornei treinador. Desde então, tenho dedicado minha carreira a formar atletas amadores e profissionais, levando o Beach Tennis a um novo nível em cada quadra que piso.</p>
+          <p class="historia-p">Em <strong>2017</strong>, dei um passo que mudou minha vida: me tornei treinador. Desde então, tenho dedicado minha carreira a formar atletas amadores e profissionais, levando o Beach Tennis a um novo nível em cada quadra que piso.</p>
           <p class="historia-p">Ao longo dessa jornada, coleciono <strong>conquistas extremamente relevantes em todas as categorias</strong> — do amador ao profissional — construindo junto com meus atletas uma história de superação, evolução e vitórias.</p>
           <div class="historia-stats">
             <div class="hstat">
@@ -973,7 +972,7 @@
               <div class="hstat-label">Início no Beach Tennis</div>
             </div>
             <div class="hstat">
-              <div class="hstat-num">2018</div>
+              <div class="hstat-num">2017</div>
               <div class="hstat-label">Início como Treinador</div>
             </div>
             <div class="hstat">
@@ -991,7 +990,7 @@
           <div class="historia-card destaque">
             <div class="hcard-icon">📋</div>
             <h4>Treinador</h4>
-            <p>2018 — Começa a formar campeões amadores e profissionais</p>
+            <p>2017 — Começa a formar campeões amadores e profissionais</p>
           </div>
           <div class="historia-card">
             <div class="hcard-icon">🏆</div>
