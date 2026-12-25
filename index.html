@@ -592,6 +592,21 @@
     .treinos-chamada video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; background: #000; border: 2px solid var(--amarelo); border-radius: 12px; }
     .treinos-escolha { font-family: 'Bebas Neue', sans-serif; font-size: 2rem; letter-spacing: 1px; line-height: 1.1; text-align: center; margin-bottom: 24px; }
 
+    .combo {
+      max-width: 900px;
+      margin: 0 auto 56px;
+      padding: 40px 32px;
+      text-align: center;
+      background: var(--escuro);
+      border: 3px solid var(--amarelo);
+      border-radius: 12px;
+    }
+    .combo-selo { display: inline-block; background: var(--amarelo); color: var(--escuro); padding: 8px 18px; border-radius: 4px; font-weight: 700; font-size: 1rem; }
+    .combo h3 { font-family: 'Bebas Neue', sans-serif; font-weight: 400; color: var(--amarelo); font-size: clamp(2.5rem, 7vw, 4.25rem); letter-spacing: 1px; line-height: 1; margin: 20px 0 8px; text-wrap: balance; }
+    .combo-preco { font-family: 'Bebas Neue', sans-serif; color: var(--amarelo); font-size: clamp(4.5rem, 15vw, 8rem); line-height: 1; white-space: nowrap; }
+    .combo-conta { color: rgba(255,255,255,0.8); line-height: 1.6; margin: 8px 0 24px; }
+    .combo .btn-treino { display: inline-block; padding: 18px 36px; font-size: 1.15rem; }
+
     .treinos-grid { display: flex; flex-wrap: wrap; justify-content: center; gap: 24px; }
 
     .treino {
@@ -1247,7 +1262,14 @@
           Seu navegador não abre este vídeo.
         </video>
       </div>
-      <h3 class="treinos-escolha">Escolha o seu treino</h3>
+      <div class="combo">
+        <span class="combo-selo">Promoção de lançamento</span>
+        <h3>Adquira todos os treinos por apenas</h3>
+        <p class="combo-preco">R$ 107,99</p>
+        <p class="combo-conta">Os 10 treinos separados custam <s>R$ 169,90</s>. No combo, você economiza R$ 61,91.</p>
+        <a class="btn-treino" href="https://pay.hotmart.com/C109183662A" target="_blank" rel="noopener" aria-label="Comprar o combo com os 10 treinos">Quero os 10 treinos</a>
+      </div>
+      <h3 class="treinos-escolha">Ou escolha o seu treino</h3>
       <div class="treinos-grid">
         <article class="treino">
           <img src="treino1.jpg" alt="Animação do treino 1: Lob e Smash" width="720" height="586" loading="lazy" />
@@ -1363,7 +1385,7 @@
       <div class="treinos-vantagens">
         <div><strong>🎙️ Todos comentados</strong>Em cada treino eu explico como fazer e qual é o objetivo.</div>
         <div><strong>📲 Linha direta comigo</strong>Quem adquire tem prioridade para tirar dúvidas por mensagem ou ligação.</div>
-        <div><strong>🎾 Compre só o que quiser</strong>Cada treino é vendido separado, sem mensalidade.</div>
+        <div><strong>🎾 Compre só o que quiser</strong>Leve os 10 no combo ou cada treino separado, sem mensalidade.</div>
       </div>
     </div>
   </section>
