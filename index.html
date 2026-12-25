@@ -19,7 +19,7 @@
       --branco: #ffffff;
     }
 
-    html { scroll-behavior: smooth; }
+    html { scroll-behavior: smooth; scroll-padding-top: 44px; }
 
     body {
       font-family: 'Inter', sans-serif;
@@ -28,10 +28,32 @@
       overflow-x: hidden;
     }
 
+    /* FAIXA DE COMPRA NO TOPO */
+    .faixa-topo {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 101;
+      height: 44px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      padding: 0 12px;
+      background: var(--amarelo);
+      color: var(--escuro);
+      font-size: clamp(0.75rem, 3.6vw, 1rem);
+      font-weight: 700;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+    .faixa-topo span { background: var(--escuro); color: var(--amarelo); padding: 6px 12px; border-radius: 4px; }
+    .faixa-topo:hover span { color: var(--branco); }
+    .faixa-topo:focus-visible { outline: 3px solid var(--escuro); outline-offset: -5px; }
+
     /* NAV */
     nav {
       position: fixed;
-      top: 0; left: 0; right: 0;
+      top: 44px; left: 0; right: 0;
       z-index: 100;
       display: flex;
       align-items: center;
@@ -95,7 +117,7 @@
       align-items: center;
       justify-content: center;
       text-align: center;
-      padding: 120px 24px 80px;
+      padding: 164px 24px 80px;
       position: relative;
       background: linear-gradient(160deg, #0a0a0a 0%, #0B3D91 60%, #0a0a0a 100%);
       overflow: hidden;
@@ -128,6 +150,11 @@
       box-shadow: 0 0 32px rgba(245,197,24,0.25);
     }
 
+    .hero-foto-lucao .hero-arte { display: block; width: 360px; max-width: 100%; margin: 20px auto 0; border-radius: 12px; transition: transform 0.2s; }
+    .hero-foto-lucao .hero-arte img { display: block; width: 100%; height: auto; aspect-ratio: 900 / 617; border-radius: 12px; }
+    .hero-arte:hover { transform: scale(1.03); }
+    .hero-arte:focus-visible { outline: 3px solid var(--branco); outline-offset: 4px; }
+
     .hero-img-wrap {
       flex-shrink: 0;
     }
@@ -144,7 +171,8 @@
     @media (max-width: 768px) {
       .hero-inner { flex-direction: column; gap: 24px; }
       .hero-side-img { width: 140px; height: 140px; }
-      .hero-foto-lucao { align-self: center; }
+      .hero-foto-lucao { align-self: center; text-align: center; max-width: 100%; }
+      .hero-foto-lucao .hero-arte { width: 300px; }
       .hero-foto-lucao img { width: 140px; height: 180px; }
     }
 
@@ -593,6 +621,7 @@
     .treinos-escolha { font-family: 'Bebas Neue', sans-serif; font-size: 2rem; letter-spacing: 1px; line-height: 1.1; text-align: center; margin-bottom: 24px; }
 
     .combo {
+      scroll-margin-top: 100px;
       max-width: 900px;
       margin: 0 auto 56px;
       padding: 40px 32px;
@@ -975,6 +1004,7 @@
       .hero-inner { gap: 3.5vw; }
       .hero-content { flex: 1 1 0; min-width: 0; }
       .hero-foto-lucao img { width: 28vw; height: auto; aspect-ratio: 360 / 460; }
+      .hero-foto-lucao .hero-arte { width: 28vw; }
       .hero-side-img { width: 16vw; height: 16vw; }
       .hero-sobre .stats { gap: 10px; }
       .hero-sobre .stat { padding: 16px 6px; }
@@ -1021,6 +1051,9 @@
 </head>
 <body>
 
+  <!-- FAIXA DE COMPRA -->
+  <a href="#combo" class="faixa-topo">Adquira os treinamentos BT Lucão <span>Clique aqui</span></a>
+
   <!-- NAV -->
   <nav>
     <a href="#" class="nav-logo">
@@ -1044,6 +1077,7 @@
     <div class="hero-inner">
       <div class="hero-foto-lucao">
         <img src="foto-lucao.jpg" alt="Lucão - Treinador de Beach Tennis" />
+        <a href="#combo" class="hero-arte"><img src="arte-treinamentos.jpg" alt="Treinamentos BT Lucão. Clique aqui" width="900" height="617" /></a>
       </div>
       <div class="hero-content">
         <div class="hero-fabrica">🏆 FÁBRICA DE CAMPEÕES</div>
@@ -1262,7 +1296,7 @@
           Seu navegador não abre este vídeo.
         </video>
       </div>
-      <div class="combo">
+      <div class="combo" id="combo">
         <span class="combo-selo">Promoção de lançamento</span>
         <h3>Adquira todos os treinos por apenas</h3>
         <p class="combo-preco">R$ 107,99</p>
