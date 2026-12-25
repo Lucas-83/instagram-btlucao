@@ -965,6 +965,15 @@
       .hero-sobre .stat { padding: 16px 6px; }
     }
 
+    /* AVISO DE COOKIES */
+    .cookies { position: fixed; left: 16px; right: 96px; bottom: 16px; max-width: 620px; z-index: 1200; display: flex; align-items: center; gap: 16px; padding: 14px 18px; background: #14161f; border: 1px solid rgba(255,255,255,0.18); border-radius: 12px; box-shadow: 0 8px 30px rgba(0,0,0,0.5); font-size: 0.88rem; line-height: 1.45; color: rgba(255,255,255,0.88); }
+    .cookies[hidden] { display: none; }
+    .cookies div { display: flex; gap: 8px; flex-shrink: 0; }
+    .cookies button { min-height: 40px; padding: 8px 16px; border: 1px solid rgba(255,255,255,0.4); border-radius: 6px; background: transparent; color: #fff; font: inherit; font-weight: 700; cursor: pointer; }
+    .cookies #cookies-sim { background: var(--amarelo); border-color: var(--amarelo); color: #0a0a0a; }
+    .footer-cookies { background: none; border: 0; padding: 0; color: inherit; font: inherit; text-decoration: underline; cursor: pointer; }
+    @media (max-width: 560px) { .cookies { flex-direction: column; align-items: stretch; gap: 10px; } .cookies button { flex: 1; } }
+
     /* Tablet em pé: menu com o item Treinos cabe na tela */
     @media (min-width: 769px) and (max-width: 900px) {
       nav { padding: 16px 16px; gap: 12px; }
@@ -1484,9 +1493,46 @@
         <li><a href="#instagram">Instagram</a></li>
         <li><a href="#contato">Contato</a></li>
       </ul>
-      <p>© 2026 BTLucão · Treinador de Beach Tennis · Itumbiara — GO</p>
+      <p>© 2026 BTLucão · Treinador de Beach Tennis · Itumbiara — GO · <button type="button" class="footer-cookies" id="cookies-abrir">Cookies</button></p>
     </div>
   </footer>
+
+  <!-- AVISO DE COOKIES + PIXEL DA META: o pixel só carrega depois do "Aceitar" -->
+  <div class="cookies" id="cookies" role="region" aria-label="Aviso de cookies" hidden>
+    <span>Este site usa cookies da Meta (Instagram e Facebook) para saber quais anúncios funcionam. Tudo bem para você?</span>
+    <div><button type="button" id="cookies-nao">Recusar</button><button type="button" id="cookies-sim">Aceitar</button></div>
+  </div>
+  <script>
+    (function () {
+      var PIXEL = '1643492884196282', CHAVE = 'cookies-meta';
+      var aviso = document.getElementById('cookies');
+      function ler() { try { return localStorage.getItem(CHAVE); } catch (e) { return null; } }
+      function guardar(v) { try { localStorage.setItem(CHAVE, v); } catch (e) {} }
+      function ligar() {
+        if (window.fbq) { fbq('consent', 'grant'); return; }
+        var n = window.fbq = function () { n.callMethod ? n.callMethod.apply(n, arguments) : n.queue.push(arguments); };
+        if (!window._fbq) window._fbq = n;
+        n.push = n; n.loaded = true; n.version = '2.0'; n.queue = [];
+        fbq('init', PIXEL);
+        fbq('track', 'PageView');
+        // na prévia do computador nada é enviado para a Meta
+        if (!/(^|\.)btlucao\.com$/.test(location.hostname)) return;
+        var s = document.createElement('script');
+        s.async = true; s.src = 'https://connect.facebook.net/en_US/fbevents.js';
+        document.head.appendChild(s);
+      }
+      document.getElementById('cookies-sim').onclick = function () { guardar('sim'); aviso.hidden = true; ligar(); };
+      document.getElementById('cookies-nao').onclick = function () { guardar('nao'); aviso.hidden = true; if (window.fbq) fbq('consent', 'revoke'); };
+      document.getElementById('cookies-abrir').onclick = function () { aviso.hidden = false; };
+      document.querySelectorAll('a.btn-treino').forEach(function (b) {
+        b.addEventListener('click', function () {
+          if (window.fbq && ler() === 'sim') fbq('trackCustom', 'CliqueComprar', { treino: b.getAttribute('aria-label').replace('Comprar o ', '') });
+        });
+      });
+      var escolha = ler();
+      if (escolha === 'sim') ligar(); else if (escolha !== 'nao') aviso.hidden = false;
+    })();
+  </script>
 
   <!-- WHATSAPP FLUTUANTE -->
   <a href="https://wa.me/5564992676222" target="_blank" class="wpp-float" title="Falar no WhatsApp">💬</a>
