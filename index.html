@@ -563,6 +563,77 @@
       .galeria-grid { grid-template-columns: repeat(2, 1fr); }
     }
 
+    /* TREINOS - MÓDULO 1 */
+    #treinos { background: linear-gradient(160deg, #0a0a0a 0%, #0B3D91 55%, #0a0a0a 100%); }
+
+    .treinos-header { text-align: center; margin-bottom: 40px; }
+    .treinos-header .section-sub { max-width: 640px; margin: 0 auto; color: rgba(255,255,255,0.75); }
+
+    .treinos-vantagens {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      margin-top: 48px;
+    }
+
+    .treinos-vantagens div {
+      background: rgba(10,10,10,0.45);
+      border: 1px solid rgba(245,197,24,0.25);
+      border-radius: 12px;
+      padding: 20px;
+      font-size: 0.9rem;
+      line-height: 1.6;
+      color: rgba(255,255,255,0.75);
+    }
+
+    .treinos-vantagens strong { display: block; color: var(--amarelo); font-size: 1rem; margin-bottom: 4px; }
+
+    .treinos-chamada { max-width: 900px; margin: 0 auto 48px; }
+    .treinos-chamada video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; background: #000; border: 2px solid var(--amarelo); border-radius: 12px; }
+    .treinos-escolha { font-family: 'Bebas Neue', sans-serif; font-size: 2rem; letter-spacing: 1px; line-height: 1.1; text-align: center; margin-bottom: 24px; }
+
+    .treinos-grid { display: flex; flex-wrap: wrap; justify-content: center; gap: 24px; }
+
+    .treino {
+      flex: 0 1 calc((100% - 48px) / 3);
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      background: var(--cinza);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 12px;
+      overflow: hidden;
+      transition: border-color 0.3s, transform 0.3s;
+    }
+
+    .treino:hover { border-color: var(--amarelo); transform: translateY(-4px); }
+    .treino img { display: block; width: 100%; height: auto; aspect-ratio: 720 / 586; object-fit: cover; }
+
+    .treino-info { display: flex; flex-direction: column; flex: 1; padding: 20px; }
+    .treino-num { color: rgba(255,255,255,0.6); font-size: 0.75rem; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; }
+    .treino h3 { font-family: 'Bebas Neue', sans-serif; font-size: 1.6rem; letter-spacing: 1px; line-height: 1.1; margin: 4px 0 16px; }
+    .treino-compra { margin-top: auto; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+    .treino-preco { color: var(--amarelo); font-weight: 700; font-size: 1.25rem; white-space: nowrap; }
+
+    .btn-treino {
+      background: var(--amarelo);
+      color: var(--escuro);
+      padding: 10px 20px;
+      border-radius: 4px;
+      font-weight: 700;
+      font-size: 0.85rem;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+
+    .btn-treino.em-breve { background: transparent; color: rgba(255,255,255,0.75); box-shadow: inset 0 0 0 1px rgba(255,255,255,0.35); cursor: default; }
+
+    @media (max-width: 1000px) { .treino { flex-basis: calc((100% - 24px) / 2); } }
+
+    @media (max-width: 768px) { .treinos-vantagens { grid-template-columns: 1fr; } }
+
+    @media (max-width: 560px) { .treino { flex-basis: 100%; } }
+
     /* YOUTUBE */
     #youtube { background: var(--azul); }
 
@@ -894,6 +965,14 @@
       .hero-sobre .stat { padding: 16px 6px; }
     }
 
+    /* Tablet em pé: menu com o item Treinos cabe na tela */
+    @media (min-width: 769px) and (max-width: 900px) {
+      nav { padding: 16px 16px; gap: 12px; }
+      .nav-links { gap: 9px; }
+      .nav-links a { font-size: 0.66rem; letter-spacing: 0; }
+      .nav-cta { padding: 8px 10px; }
+    }
+
     /* MOBILE */
     @media (max-width: 768px) {
       nav { padding: 14px 20px; }
@@ -929,6 +1008,7 @@
       <li><a href="#historia">História</a></li>
       <li><a href="#servicos">Aulas</a></li>
       <li><a href="#conquistas">Conquistas</a></li>
+      <li><a href="#treinos">Treinos</a></li>
       <li><a href="#youtube">YouTube</a></li>
       <li><a href="#instagram">Instagram</a></li>
       <li><a href="#contato" class="nav-cta">Contato</a></li>
@@ -1143,6 +1223,142 @@
     </div>
   </section>
 
+  <!-- TREINOS - MÓDULO 1 -->
+  <!-- Botões ligados às páginas de pagamento da Hotmart. Só publicar junto com a abertura das vendas. -->
+  <section id="treinos">
+    <div class="container">
+      <div class="treinos-header">
+        <span class="section-tag">Treinos em vídeo</span>
+        <h2 class="section-title">Adquira os Treinos do <span>Módulo 1</span></h2>
+        <p class="section-sub">10 situações de jogo com animação, comentadas por mim. Para treinadores e atletas que querem um repertório maior.</p>
+      </div>
+      <div class="treinos-chamada">
+        <video controls playsinline preload="none" poster="chamada-treinos.jpg" width="1280" height="720" aria-label="Lucão apresenta os treinos do Módulo 1">
+          <source src="chamada-treinos.mp4" type="video/mp4" />
+          Seu navegador não abre este vídeo.
+        </video>
+      </div>
+      <h3 class="treinos-escolha">Escolha o seu treino</h3>
+      <div class="treinos-grid">
+        <article class="treino">
+          <img src="treino1.jpg" alt="Animação do treino 1: Lob e Smash" width="720" height="586" loading="lazy" />
+          <div class="treino-info">
+            <span class="treino-num">Treino 1</span>
+            <h3>Lob e Smash</h3>
+            <div class="treino-compra">
+              <span class="treino-preco">R$ 7,99</span>
+              <a class="btn-treino" href="https://pay.hotmart.com/S109178079V" target="_blank" rel="noopener" aria-label="Comprar o treino 1: Lob e Smash">Comprar</a>
+            </div>
+          </div>
+        </article>
+        <article class="treino">
+          <img src="treino2.jpg" alt="Animação do treino 2: Smash e Curta" width="720" height="586" loading="lazy" />
+          <div class="treino-info">
+            <span class="treino-num">Treino 2</span>
+            <h3>Smash e Curta</h3>
+            <div class="treino-compra">
+              <span class="treino-preco">R$ 17,99</span>
+              <a class="btn-treino" href="https://pay.hotmart.com/N109178353W" target="_blank" rel="noopener" aria-label="Comprar o treino 2: Smash e Curta">Comprar</a>
+            </div>
+          </div>
+        </article>
+        <article class="treino">
+          <img src="treino3.jpg" alt="Animação do treino 3: Smash Cruzado" width="720" height="586" loading="lazy" />
+          <div class="treino-info">
+            <span class="treino-num">Treino 3</span>
+            <h3>Smash Cruzado</h3>
+            <div class="treino-compra">
+              <span class="treino-preco">R$ 17,99</span>
+              <a class="btn-treino" href="https://pay.hotmart.com/E109178479I" target="_blank" rel="noopener" aria-label="Comprar o treino 3: Smash Cruzado">Comprar</a>
+            </div>
+          </div>
+        </article>
+        <article class="treino">
+          <img src="treino4.jpg" alt="Animação do treino 4: Cruzada e Paralela" width="720" height="586" loading="lazy" />
+          <div class="treino-info">
+            <span class="treino-num">Treino 4</span>
+            <h3>Cruzada e Paralela</h3>
+            <div class="treino-compra">
+              <span class="treino-preco">R$ 17,99</span>
+              <a class="btn-treino" href="https://pay.hotmart.com/B109178618U" target="_blank" rel="noopener" aria-label="Comprar o treino 4: Cruzada e Paralela">Comprar</a>
+            </div>
+          </div>
+        </article>
+        <article class="treino">
+          <img src="treino5.jpg" alt="Animação do treino 5: Voleio Acelerado" width="720" height="586" loading="lazy" />
+          <div class="treino-info">
+            <span class="treino-num">Treino 5</span>
+            <h3>Voleio Acelerado</h3>
+            <div class="treino-compra">
+              <span class="treino-preco">R$ 17,99</span>
+              <a class="btn-treino" href="https://pay.hotmart.com/O109178766I" target="_blank" rel="noopener" aria-label="Comprar o treino 5: Voleio Acelerado">Comprar</a>
+            </div>
+          </div>
+        </article>
+        <article class="treino">
+          <img src="treino6.jpg" alt="Animação do treino 6: Defesa e Smash" width="720" height="586" loading="lazy" />
+          <div class="treino-info">
+            <span class="treino-num">Treino 6</span>
+            <h3>Defesa e Smash</h3>
+            <div class="treino-compra">
+              <span class="treino-preco">R$ 17,99</span>
+              <a class="btn-treino" href="https://pay.hotmart.com/B109178883T" target="_blank" rel="noopener" aria-label="Comprar o treino 6: Defesa e Smash">Comprar</a>
+            </div>
+          </div>
+        </article>
+        <article class="treino">
+          <img src="treino7.jpg" alt="Animação do treino 7: Curta e Contra-Curta" width="720" height="586" loading="lazy" />
+          <div class="treino-info">
+            <span class="treino-num">Treino 7</span>
+            <h3>Curta e Contra-Curta</h3>
+            <div class="treino-compra">
+              <span class="treino-preco">R$ 17,99</span>
+              <a class="btn-treino" href="https://pay.hotmart.com/C109179002U" target="_blank" rel="noopener" aria-label="Comprar o treino 7: Curta e Contra-Curta">Comprar</a>
+            </div>
+          </div>
+        </article>
+        <article class="treino">
+          <img src="treino8.jpg" alt="Animação do treino 8: Smash nos 4 Metros" width="720" height="586" loading="lazy" />
+          <div class="treino-info">
+            <span class="treino-num">Treino 8</span>
+            <h3>Smash nos 4 Metros</h3>
+            <div class="treino-compra">
+              <span class="treino-preco">R$ 17,99</span>
+              <a class="btn-treino" href="https://pay.hotmart.com/C109179104H" target="_blank" rel="noopener" aria-label="Comprar o treino 8: Smash nos 4 Metros">Comprar</a>
+            </div>
+          </div>
+        </article>
+        <article class="treino">
+          <img src="treino9.jpg" alt="Animação do treino 9: Três Curtas, Lob e Smash" width="720" height="586" loading="lazy" />
+          <div class="treino-info">
+            <span class="treino-num">Treino 9</span>
+            <h3>Três Curtas, Lob e Smash</h3>
+            <div class="treino-compra">
+              <span class="treino-preco">R$ 17,99</span>
+              <a class="btn-treino" href="https://pay.hotmart.com/B109179229I" target="_blank" rel="noopener" aria-label="Comprar o treino 9: Três Curtas, Lob e Smash">Comprar</a>
+            </div>
+          </div>
+        </article>
+        <article class="treino">
+          <img src="treino10.jpg" alt="Animação do treino 10: Saque, Lob e Smash" width="720" height="586" loading="lazy" />
+          <div class="treino-info">
+            <span class="treino-num">Treino 10</span>
+            <h3>Saque, Lob e Smash</h3>
+            <div class="treino-compra">
+              <span class="treino-preco">R$ 17,99</span>
+              <a class="btn-treino" href="https://pay.hotmart.com/P109179346J" target="_blank" rel="noopener" aria-label="Comprar o treino 10: Saque, Lob e Smash">Comprar</a>
+            </div>
+          </div>
+        </article>
+      </div>
+      <div class="treinos-vantagens">
+        <div><strong>🎙️ Todos comentados</strong>Em cada treino eu explico como fazer e qual é o objetivo.</div>
+        <div><strong>📲 Linha direta comigo</strong>Quem adquire tem prioridade para tirar dúvidas por mensagem ou ligação.</div>
+        <div><strong>🎾 Compre só o que quiser</strong>Cada treino é vendido separado, sem mensalidade.</div>
+      </div>
+    </div>
+  </section>
+
   <!-- YOUTUBE -->
   <section id="youtube">
     <div class="container">
@@ -1263,6 +1479,7 @@
       <ul class="footer-links">
         <li><a href="#sobre">Sobre</a></li>
         <li><a href="#servicos">Aulas</a></li>
+        <li><a href="#treinos">Treinos</a></li>
         <li><a href="#youtube">YouTube</a></li>
         <li><a href="#instagram">Instagram</a></li>
         <li><a href="#contato">Contato</a></li>
